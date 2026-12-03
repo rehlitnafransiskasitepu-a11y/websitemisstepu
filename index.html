@@ -3,30 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tantangan Virologi: Kuis Peranan Virus SMA Kelas X</title>
+  <title>BioLab Metabolisme: Kalkulator IMT, BMR & Energi SMA Kelas XI</title>
   <style>
     /* =====================================================================
-       VARIABEL WARNA & RESET DASAR
+       1. VARIABEL TEMA & GAYA DASAR LAB BIOLOGI MODERN
        ===================================================================== */
     :root {
-      --bg-utama: #f0f4f8;
+      --bg-utama: #eef6f5;
       --bg-kartu: #ffffff;
-      --primer: #0f766e;
-      --primer-gelap: #115e59;
+      --primer: #0d9488;
+      --primer-gelap: #0f766e;
       --primer-muda: #ccfbf1;
-      --aksen: #2563eb;
-      --aksen-muda: #dbeafe;
-      --teks-utama: #1e293b;
+      --sekunder: #2563eb;
+      --sekunder-muda: #dbeafe;
+      --aksen: #f59e0b;
+      --aksen-muda: #fef3c7;
+      --teks-utama: #0f172a;
       --teks-sekunder: #475569;
       --garis: #cbd5e1;
       --hijau: #16a34a;
       --hijau-muda: #dcfce7;
       --merah: #dc2626;
       --merah-muda: #fee2e2;
-      --kuning: #d97706;
-      --kuning-muda: #fef3c7;
-      --bayangan: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-      --radius: 16px;
+      --ungu: #7c3aed;
+      --ungu-muda: #ede9fe;
+      --bayangan: 0 12px 28px -6px rgba(15, 23, 42, 0.08), 0 6px 12px -4px rgba(15, 23, 42, 0.04);
+      --radius: 18px;
     }
 
     * {
@@ -36,1607 +38,1434 @@
     }
 
     body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #f1f5f9 100%);
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top left, #ccfbf1 0%, #eff6ff 45%, #f8fafc 100%);
       color: var(--teks-utama);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16px;
-      line-height: 1.5;
+      padding: 18px;
+      line-height: 1.55;
     }
 
-    /* Kanvas Konfeti di Latar Depan */
-    #kanvas-konfeti {
+    #kanvas-partikel {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
       z-index: 999;
     }
 
-    /* Kontainer Utama */
-    .wadah-utama {
-      width: 100%;
-      max-width: 820px;
-      margin: auto;
+    .wadah-aplikasi {
+      max-width: 960px;
+      margin: 0 auto;
     }
 
-    /* Bilah Atas (Header Aplikasi) */
-    .bilah-atas {
+    /* =====================================================================
+       2. HEADER & NAVIGASI TAB UTAMA
+       ===================================================================== */
+    .header-lab {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 14px;
       background: var(--bg-kartu);
-      padding: 12px 20px;
+      padding: 16px 22px;
       border-radius: var(--radius);
       box-shadow: var(--bayangan);
+      border: 1px solid rgba(203, 213, 225, 0.7);
       margin-bottom: 18px;
-      border: 1px solid rgba(203, 213, 225, 0.6);
     }
 
-    .identitas-app {
+    .merek-lab {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ikon-lab {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primer), var(--sekunder));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.25);
+    }
+
+    .merek-lab h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--teks-utama);
+    }
+
+    .merek-lab p {
+      font-size: 0.82rem;
+      color: var(--teks-sekunder);
+    }
+
+    .kontrol-header {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .ikon-judul {
-      width: 34px;
-      height: 34px;
-      background: var(--primer-muda);
-      color: var(--primer);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .identitas-app h1 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--primer-gelap);
-    }
-
-    .identitas-app span {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--teks-sekunder);
-    }
-
-    /* Tombol Pengatur Suara */
-    .tombol-suara {
+    .lencana-xp {
+      background: var(--aksen-muda);
+      color: #92400e;
+      border: 1.5px solid #fcd34d;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+    }
+
+    .tombol-suara {
       background: #f8fafc;
       border: 1.5px solid var(--garis);
       color: var(--teks-utama);
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.2s ease;
     }
 
     .tombol-suara:hover {
       background: var(--primer-muda);
       border-color: var(--primer);
-      color: var(--primer-gelap);
     }
 
     .tombol-suara.bisu {
-      opacity: 0.65;
-      background: #f1f5f9;
+      opacity: 0.6;
     }
 
-    /* Kartu Halaman */
-    .kartu {
-      background: var(--bg-kartu);
-      border-radius: var(--radius);
-      box-shadow: var(--bayangan);
-      padding: 28px;
-      border: 1px solid rgba(203, 213, 225, 0.6);
-      animation: munculHalus 0.35s ease;
+    /* Menu Tab */
+    .bilah-tab {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    @keyframes munculHalus {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    @media (max-width: 640px) {
+      .bilah-tab {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tombol-tab {
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid var(--garis);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--teks-sekunder);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .tombol-tab:hover {
+      border-color: var(--primer);
+      color: var(--primer-gelap);
+      background: #ffffff;
+    }
+
+    .tombol-tab.aktif {
+      background: var(--primer);
+      border-color: var(--primer);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(13, 148, 136, 0.25);
+    }
+
+    /* =====================================================================
+       3. KARTU KONTEN & GRID TATA LETAK
+       ===================================================================== */
+    .panel-tab {
+      animation: fadeNaik 0.3s ease;
     }
 
     .sembunyi {
       display: none !important;
     }
 
-    /* =====================================================================
-       HALAMAN AWAL (BERANDA KUIS)
-       ===================================================================== */
-    .hero-beranda {
-      text-align: center;
-      margin-bottom: 24px;
+    @keyframes fadeNaik {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .ilustrasi-virus {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 14px;
-      animation: melayang 3.5s ease-in-out infinite;
-    }
-
-    @keyframes melayang {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(6deg); }
-    }
-
-    .lencana-mapel {
-      display: inline-block;
-      background: var(--primer-muda);
-      color: var(--primer-gelap);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .hero-beranda h2 {
-      font-size: 1.65rem;
-      color: var(--teks-utama);
-      margin-bottom: 8px;
-    }
-
-    .hero-beranda p {
-      color: var(--teks-sekunder);
-      max-width: 560px;
-      margin: 0 auto;
-      font-size: 0.95rem;
-    }
-
-    /* Form Pengaturan Siswa */
-    .grid-pengaturan {
+    .grid-dua-kolom {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 22px;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 18px;
     }
 
-    @media (max-width: 600px) {
-      .grid-pengaturan {
-        grid-template-columns: 1fr;
-      }
-      .kartu {
-        padding: 20px;
-      }
-    }
-
-    .kelompok-input label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--teks-utama);
-    }
-
-    .kelompok-input input {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid var(--garis);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      transition: border-color 0.2s;
-    }
-
-    .kelompok-input input:focus {
-      outline: none;
-      border-color: var(--primer);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
-    }
-
-    /* Pilihan Mode Jumlah Soal */
-    .pilihan-mode {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 600px) {
-      .pilihan-mode {
+    @media (max-width: 820px) {
+      .grid-dua-kolom {
         grid-template-columns: 1fr;
       }
     }
 
-    .kartu-mode {
-      border: 2px solid var(--garis);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      background: #f8fafc;
+    .kartu {
+      background: var(--bg-kartu);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--bayangan);
+      border: 1px solid rgba(203, 213, 225, 0.7);
     }
 
-    .kartu-mode:hover {
-      border-color: var(--primer);
-      background: #ffffff;
-    }
-
-    .kartu-mode.aktif {
-      border-color: var(--primer);
-      background: var(--primer-muda);
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
-    }
-
-    .kartu-mode strong {
-      display: block;
-      font-size: 1rem;
-      color: var(--primer-gelap);
-    }
-
-    .kartu-mode span {
-      font-size: 0.82rem;
-      color: var(--teks-sekunder);
-    }
-
-    /* Tombol Utama */
-    .tombol-utama {
-      width: 100%;
-      padding: 14px 20px;
-      background: var(--primer);
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
+    .judul-kartu {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--teks-utama);
+      margin-bottom: 4px;
       display: flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
     }
 
-    .tombol-utama:hover {
-      background: var(--primer-gelap);
-    }
-
-    .tombol-utama:active {
-      transform: scale(0.99);
-    }
-
-    /* =====================================================================
-       HALAMAN KUIS BERLANGSUNG
-       ===================================================================== */
-    .status-kuis {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 16px;
-      border-bottom: 1.5px solid #e2e8f0;
+    .subjudul-kartu {
+      font-size: 0.86rem;
+      color: var(--teks-sekunder);
       margin-bottom: 18px;
     }
 
-    .info-nomor {
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--teks-utama);
+    /* =====================================================================
+       4. FORMULIR INPUT DATA BIOMETRIK SISWA
+       ===================================================================== */
+    .grup-form {
+      margin-bottom: 15px;
     }
 
-    .wadah-indikator {
+    .grup-form label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--teks-utama);
+      margin-bottom: 6px;
+    }
+
+    .nilai-badge {
+      background: var(--primer-muda);
+      color: var(--primer-gelap);
+      padding: 1px 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .baris-input-angka {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .lencana-kombo {
-      background: var(--kuning-muda);
-      color: var(--kuning);
-      border: 1px solid #fcd34d;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      transition: transform 0.2s;
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primer);
+      cursor: pointer;
+      height: 6px;
     }
 
-    .lencana-kombo.lonjak {
-      transform: scale(1.12);
-    }
-
-    .penghitung-waktu {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--aksen-muda);
-      color: var(--aksen);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      font-size: 0.95rem;
-    }
-
-    .penghitung-waktu.peringatan {
-      background: var(--kuning-muda);
-      color: var(--kuning);
-    }
-
-    .penghitung-waktu.kritis {
-      background: var(--merah-muda);
-      color: var(--merah);
-      animation: denyut 0.8s infinite;
-    }
-
-    @keyframes denyut {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
-
-    /* Bilah Kemajuan */
-    .jalur-progres {
+    input[type="number"],
+    input[type="text"],
+    select {
       width: 100%;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 20px;
+      padding: 10px 13px;
+      border: 1.5px solid var(--garis);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--teks-utama);
+      background: #f8fafc;
+      transition: border-color 0.2s, background 0.2s;
     }
 
-    .isi-progres {
-      height: 100%;
-      background: linear-gradient(90deg, var(--primer), #14b8a6);
-      width: 0%;
-      transition: width 0.35s ease;
-    }
-
-    /* Kategori Soal & Teks Pertanyaan */
-    .tag-kategori {
-      display: inline-block;
-      font-size: 0.78rem;
+    .input-kecil {
+      width: 88px !important;
+      text-align: center;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 3px 10px;
-      border-radius: 6px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primer);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+    }
+
+    /* Pilihan Jenis Kelamin */
+    .pilihan-gender {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tombol-gender {
+      padding: 11px;
+      border: 2px solid var(--garis);
+      border-radius: 12px;
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .tombol-gender.aktif {
+      border-color: var(--primer);
+      background: var(--primer-muda);
+      color: var(--primer-gelap);
+    }
+
+    /* Pilihan Rumus BMR */
+    .pilihan-rumus {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .opsi-rumus {
+      border: 1.5px solid var(--garis);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      background: #f8fafc;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .opsi-rumus strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--teks-utama);
+    }
+
+    .opsi-rumus.aktif {
+      border-color: var(--sekunder);
+      background: var(--sekunder-muda);
+    }
+
+    .tombol-hitung {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primer), var(--primer-gelap));
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(13, 148, 136, 0.25);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .tombol-hitung:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(13, 148, 136, 0.32);
+    }
+
+    /* =====================================================================
+       5. HASIL ANALISIS IMT, BMR, TDEE & MAKRONUTRIEN
+       ===================================================================== */
+    .kartu-hasil-imt {
+      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+      border: 2px solid #99f6e4;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .baris-atas-imt {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 10px;
     }
 
-    .tag-menguntungkan {
-      background: var(--hijau-muda);
-      color: var(--hijau);
+    .angka-imt-besar {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--primer-gelap);
+      line-height: 1;
     }
 
-    .tag-merugikan {
-      background: var(--merah-muda);
-      color: var(--merah);
+    .badge-kategori-imt {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
     }
 
-    .teks-pertanyaan {
-      font-size: 1.12rem;
+    /* Bilah Spektrum IMT Kemenkes RI */
+    .spektrum-imt {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg,
+        #38bdf8 0%, #38bdf8 22%,
+        #22c55e 22%, #22c55e 52%,
+        #f59e0b 52%, #f59e0b 68%,
+        #ef4444 68%, #ef4444 100%
+      );
+      margin: 14px 0 6px;
+    }
+
+    .penanda-imt {
+      position: absolute;
+      top: -5px;
+      width: 24px;
+      height: 24px;
+      background: #ffffff;
+      border: 4px solid var(--teks-utama);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      transition: left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    .label-skala-imt {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--teks-sekunder);
       font-weight: 600;
-      color: var(--teks-utama);
-      margin-bottom: 20px;
     }
 
-    /* Daftar Pilihan Jawaban */
-    .daftar-pilihan {
+    /* Grid Angka BMR & TDEE */
+    .grid-energi {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kotak-energi {
+      border-radius: 14px;
+      padding: 15px;
+      border: 1.5px solid var(--garis);
+      background: #f8fafc;
+    }
+
+    .kotak-energi.bmr {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+
+    .kotak-energi.tdee {
+      border-color: #fcd34d;
+      background: #fffbeb;
+    }
+
+    .judul-energi {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--teks-sekunder);
+    }
+
+    .nilai-energi {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--teks-utama);
+      margin: 2px 0;
+    }
+
+    .satuan-energi {
+      font-size: 0.8rem;
+      color: var(--teks-sekunder);
+    }
+
+    /* Pembagian Makronutrien Harian */
+    .kotak-makro {
+      background: #f8fafc;
+      border: 1.5px solid var(--garis);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .baris-makro {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .item-makro {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .item-makro strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--primer-gelap);
+    }
+
+    .item-makro span {
+      font-size: 0.76rem;
+      color: var(--teks-sekunder);
+    }
+
+    /* Penjelasan Langkah Rumus Biologi */
+    .kotak-rumus-aktif {
+      background: #f1f5f9;
+      border-left: 4px solid var(--sekunder);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: var(--teks-utama);
+    }
+
+    .kotak-rumus-aktif code {
+      display: block;
+      margin-top: 5px;
+      background: #ffffff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--sekunder);
+    }
+
+    /* =====================================================================
+       6. TAB EDUKASI & KONSEP BIOLOGI METABOLISME (SMA KELAS XI)
+       ===================================================================== */
+    .grid-konsep {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-konsep {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kartu-konsep {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1.5px solid var(--garis);
+      box-shadow: var(--bayangan);
+    }
+
+    .tag-bab {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--ungu-muda);
+      color: var(--ungu);
+      margin-bottom: 8px;
+    }
+
+    .kartu-konsep h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--teks-utama);
+    }
+
+    .kartu-konsep p, .kartu-konsep li {
+      font-size: 0.88rem;
+      color: var(--teks-sekunder);
+    }
+
+    .kartu-konsep ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .kartu-konsep li {
+      margin-bottom: 5px;
+    }
+
+    .kotak-formula-edukasi {
+      background: #f8fafc;
+      border: 1px dashed var(--primer);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.83rem;
+      color: var(--primer-gelap);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       7. TAB TANTANGAN MINI KUIS & SIMULASI KASUS
+       ===================================================================== */
+    .wadah-tantangan {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .header-tantangan {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+
+    .soal-tantangan {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .opsi-tantangan {
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .tombol-pilihan {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      width: 100%;
+    .tombol-opsi-kuis {
       text-align: left;
       padding: 13px 16px;
-      background: #f8fafc;
       border: 2px solid var(--garis);
       border-radius: 12px;
+      background: #f8fafc;
+      font-size: 0.92rem;
       cursor: pointer;
-      font-size: 0.96rem;
-      color: var(--teks-utama);
-      transition: all 0.18s ease;
+      transition: all 0.18s;
     }
 
-    .tombol-pilihan:hover:not(:disabled) {
+    .tombol-opsi-kuis:hover:not(:disabled) {
       border-color: var(--primer);
       background: #f0fdfa;
     }
 
-    .huruf-opsi {
-      flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: #e2e8f0;
-      color: var(--teks-utama);
-      font-weight: 700;
-      font-size: 0.88rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Status Pilihan Setelah Dijawab */
-    .tombol-pilihan.benar {
+    .tombol-opsi-kuis.benar {
       border-color: var(--hijau);
       background: var(--hijau-muda);
       color: #14532d;
+      font-weight: 700;
     }
 
-    .tombol-pilihan.benar .huruf-opsi {
-      background: var(--hijau);
-      color: #ffffff;
-    }
-
-    .tombol-pilihan.salah {
+    .tombol-opsi-kuis.salah {
       border-color: var(--merah);
       background: var(--merah-muda);
       color: #7f1d1d;
     }
 
-    .tombol-pilihan.salah .huruf-opsi {
-      background: var(--merah);
-      color: #ffffff;
-    }
-
-    .tombol-pilihan:disabled {
-      cursor: default;
-    }
-
-    /* Kotak Umpan Balik Cepat di Tiap Soal */
-    .umpan-balik-cepat {
-      padding: 14px 16px;
+    .umpan-balik-kuis {
+      padding: 13px 15px;
       border-radius: 12px;
-      margin-bottom: 20px;
-      font-size: 0.92rem;
-      animation: munculHalus 0.25s ease;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
     }
 
-    .umpan-balik-cepat.benar {
+    .umpan-balik-kuis.benar {
       background: var(--hijau-muda);
       border-left: 4px solid var(--hijau);
       color: #14532d;
     }
 
-    .umpan-balik-cepat.salah {
+    .umpan-balik-kuis.salah {
       background: var(--merah-muda);
       border-left: 4px solid var(--merah);
       color: #7f1d1d;
-    }
-
-    /* Navigasi Bawah Soal */
-    .navigasi-soal {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1.5px solid #e2e8f0;
-    }
-
-    .daftar-nomor-kecil {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .titik-nomor {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1.5px solid var(--garis);
-      background: #f8fafc;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--teks-sekunder);
-    }
-
-    .titik-nomor.aktif {
-      border-color: var(--aksen);
-      background: var(--aksen);
-      color: #ffffff;
-    }
-
-    .titik-nomor.benar {
-      border-color: var(--hijau);
-      background: var(--hijau-muda);
-      color: var(--hijau);
-    }
-
-    .titik-nomor.salah {
-      border-color: var(--merah);
-      background: var(--merah-muda);
-      color: var(--merah);
-    }
-
-    .tombol-lanjut {
-      padding: 11px 22px;
-      background: var(--primer);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .tombol-lanjut:hover {
-      background: var(--primer-gelap);
-    }
-
-    /* =====================================================================
-       HALAMAN HASIL & PEMBAHASAN AKHIR
-       ===================================================================== */
-    .kartu-skor {
-      text-align: center;
-      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
-      border: 2px solid #99f6e4;
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-
-    .nama-sertifikat {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--primer-gelap);
-      margin-bottom: 4px;
-    }
-
-    .lingkaran-nilai {
-      width: 116px;
-      height: 116px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 6px solid var(--primer);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: 14px auto;
-      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.15);
-    }
-
-    .angka-nilai {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--primer-gelap);
-      line-height: 1;
-    }
-
-    .label-nilai {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--teks-sekunder);
-      margin-top: 2px;
-    }
-
-    .statistik-ringkas {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin: 14px 0;
-    }
-
-    .kotak-stat {
-      background: #ffffff;
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--garis);
-      font-size: 0.88rem;
-    }
-
-    .wadah-lencana {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .lencana-prestasi {
-      background: var(--kuning-muda);
-      color: #92400e;
-      border: 1px solid #f59e0b;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    /* Daftar Pembahasan Akhir */
-    .judul-pembahasan {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: var(--teks-utama);
-    }
-
-    .item-pembahasan {
-      border: 1.5px solid var(--garis);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-      background: #f8fafc;
-    }
-
-    .item-pembahasan.benar {
-      border-left: 5px solid var(--hijau);
-    }
-
-    .item-pembahasan.salah {
-      border-left: 5px solid var(--merah);
-    }
-
-    .header-pembahasan {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .status-jawaban {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .status-jawaban.benar {
-      background: var(--hijau-muda);
-      color: var(--hijau);
-    }
-
-    .status-jawaban.salah {
-      background: var(--merah-muda);
-      color: var(--merah);
-    }
-
-    .soal-review {
-      font-weight: 600;
-      margin-bottom: 8px;
-      font-size: 0.96rem;
-    }
-
-    .detail-jawaban {
-      font-size: 0.88rem;
-      margin-bottom: 8px;
-      color: var(--teks-sekunder);
-    }
-
-    .kotak-penjelasan {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      color: var(--teks-utama);
-    }
-
-    .grup-tombol-akhir {
-      display: flex;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .tombol-sekunder {
-      flex: 1;
-      padding: 13px;
-      background: #f1f5f9;
-      color: var(--teks-utama);
-      border: 1.5px solid var(--garis);
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-
-    .tombol-sekunder:hover {
-      background: #e2e8f0;
     }
   </style>
 </head>
 <body>
 
-  <!-- Kanvas untuk Animasi Konfeti -->
-  <canvas id="kanvas-konfeti"></canvas>
+  <!-- Kanvas Partikel Selebrasi -->
+  <canvas id="kanvas-partikel"></canvas>
 
-  <div class="wadah-utama">
-    <!-- Bilah Judul & Kontrol Suara -->
-    <header class="bilah-atas">
-      <div class="identitas-app">
-        <div class="ikon-judul" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="2" x2="12" y2="7"></line>
-            <line x1="12" y1="17" x2="12" y2="22"></line>
-            <line x1="2" y1="12" x2="7" y2="12"></line>
-            <line x1="17" y1="12" x2="22" y2="12"></line>
-            <line x1="4.9" y1="4.9" x2="8.5" y2="8.5"></line>
-            <line x1="15.5" y1="15.5" x2="19.1" y2="19.1"></line>
-            <line x1="19.1" y1="4.9" x2="15.5" y2="8.5"></line>
-            <line x1="8.5" y1="15.5" x2="4.9" y2="19.1"></line>
-          </svg>
-        </div>
+  <div class="wadah-aplikasi">
+    <!-- ===================================================================
+         HEADER APLIKASI
+         =================================================================== -->
+    <header class="header-lab">
+      <div class="merek-lab">
+        <div class="ikon-lab" aria-hidden="true">🧬</div>
         <div>
-          <h1>Tantangan Virologi</h1>
-          <span>Biologi SMA Kelas X &bull; Peranan Virus</span>
+          <h1>BioLab Metabolisme &amp; Gizi</h1>
+          <p>Kalkulator IMT, BMR &amp; Energi &bull; Biologi SMA Kelas XI</p>
         </div>
       </div>
 
-      <button type="button" id="tombol-suara" class="tombol-suara" title="Aktifkan atau matikan efek suara">
-        <span id="ikon-suara">🔊</span>
-        <span id="label-suara">Suara Aktif</span>
-      </button>
+      <div class="kontrol-header">
+        <div class="lencana-xp" title="Poin eksplorasi belajarmu">
+          <span>⭐</span>
+          <span id="skor-xp">0 XP</span>
+        </div>
+        <button type="button" id="tombol-suara" class="tombol-suara">
+          <span id="ikon-suara">🔊</span>
+          <span id="label-suara">Suara Aktif</span>
+        </button>
+      </div>
     </header>
 
     <!-- ===================================================================
-         1. HALAMAN BERANDA (PENGATURAN KUIS)
+         NAVIGASI 3 MODE PEMBELAJARAN
          =================================================================== -->
-    <main id="halaman-beranda" class="kartu">
-      <div class="hero-beranda">
-        <!-- Ilustrasi SVG Partikel Virus -->
-        <svg class="ilustrasi-virus" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="60" cy="60" r="32" fill="#CCFBF1" stroke="#0F766E" stroke-width="4"/>
-          <circle cx="60" cy="60" r="18" fill="#5EEAD4" opacity="0.6"/>
-          <circle cx="52" cy="54" r="4" fill="#0F766E"/>
-          <circle cx="69" cy="64" r="5" fill="#0F766E"/>
-          <circle cx="57" cy="69" r="3" fill="#115E59"/>
-          <!-- Paku Protein (Spike) -->
-          <line x1="60" y1="28" x2="60" y2="12" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="60" cy="10" r="5" fill="#2563EB"/>
-          <line x1="60" y1="92" x2="60" y2="108" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="60" cy="110" r="5" fill="#2563EB"/>
-          <line x1="28" y1="60" x2="12" y2="60" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="10" cy="60" r="5" fill="#2563EB"/>
-          <line x1="92" y1="60" x2="108" y2="60" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="110" cy="60" r="5" fill="#2563EB"/>
-          <line x1="37" y1="37" x2="25" y2="25" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="23" cy="23" r="4.5" fill="#D97706"/>
-          <line x1="83" y1="83" x2="95" y2="95" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="97" cy="97" r="4.5" fill="#D97706"/>
-          <line x1="83" y1="37" x2="95" y2="25" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="97" cy="23" r="4.5" fill="#D97706"/>
-          <line x1="37" y1="83" x2="25" y2="95" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="23" cy="97" r="4.5" fill="#D97706"/>
-        </svg>
-
-        <span class="lencana-mapel">Kuis Interaktif Biologi</span>
-        <h2>Peranan Virus dalam Kehidupan</h2>
-        <p>Uji pemahamanmu mengenai manfaat virus di bidang kesehatan &amp; bioteknologi serta penyakit akibat virus pada manusia, hewan, dan tumbuhan. Soal dan pilihan acak setiap kali dimainkan!</p>
-      </div>
-
-      <div class="grid-pengaturan">
-        <div class="kelompok-input">
-          <label for="input-nama">Nama Lengkap Siswa</label>
-          <input type="text" id="input-nama" placeholder="Contoh: Raka Pratama" maxlength="40" />
-        </div>
-        <div class="kelompok-input">
-          <label for="input-kelas">Kelas</label>
-          <input type="text" id="input-kelas" placeholder="Contoh: X IPA 2 / X-3" maxlength="20" />
-        </div>
-      </div>
-
-      <div class="kelompok-input" style="margin-bottom: 10px;">
-        <label>Pilih Paket Tantangan Kuis</label>
-      </div>
-      <div class="pilihan-mode" id="pilihan-mode">
-        <div class="kartu-mode" data-jumlah="5" data-waktu="300">
-          <strong>5 Soal Kilat</strong>
-          <span>Waktu: 5 Menit</span>
-        </div>
-        <div class="kartu-mode aktif" data-jumlah="10" data-waktu="600">
-          <strong>10 Soal Standar</strong>
-          <span>Waktu: 10 Menit</span>
-        </div>
-        <div class="kartu-mode" data-jumlah="12" data-waktu="720">
-          <strong>12 Soal Lengkap</strong>
-          <span>Waktu: 12 Menit</span>
-        </div>
-      </div>
-
-      <button type="button" id="tombol-mulai" class="tombol-utama">
-        Mulai Tantangan Kuis
+    <nav class="bilah-tab" aria-label="Menu Utama Aplikasi">
+      <button type="button" class="tombol-tab aktif" data-target="panel-kalkulator">
+        🧮 Kalkulator IMT &amp; BMR
       </button>
+      <button type="button" class="tombol-tab" data-target="panel-edukasi">
+        📘 Modul Biologi &amp; Rumus
+      </button>
+      <button type="button" class="tombol-tab" data-target="panel-tantangan">
+        🎯 Studi Kasus &amp; Kuis Cepat
+      </button>
+    </nav>
+
+    <!-- ===================================================================
+         PANEL 1: KALKULATOR INTERAKTIF IMT, BMR & TDEE
+         =================================================================== -->
+    <main id="panel-kalkulator" class="panel-tab">
+      <div class="grid-dua-kolom">
+        <!-- Kolom Kiri: Input Data Biometrik -->
+        <section class="kartu">
+          <h2 class="judul-kartu">📋 Data Biometrik Siswa</h2>
+          <p class="subjudul-kartu">Geser pengatur atau ketik angka untuk menghitung status gizi dan kebutuhan kalori harianmu.</p>
+
+          <div class="grup-form">
+            <label>Jenis Kelamin Biologis</label>
+            <div class="pilihan-gender">
+              <button type="button" class="tombol-gender aktif" data-gender="laki">
+                👦 Laki-laki
+              </button>
+              <button type="button" class="tombol-gender" data-gender="perempuan">
+                👧 Perempuan
+              </button>
+            </div>
+          </div>
+
+          <div class="grup-form">
+            <label for="input-usia">
+              <span>Usia</span>
+              <span class="nilai-badge" id="badge-usia">16 tahun</span>
+            </label>
+            <div class="baris-input-angka">
+              <input type="range" id="slider-usia" min="13" max="25" value="16" />
+              <input type="number" id="input-usia" class="input-kecil" min="13" max="25" value="16" />
+            </div>
+          </div>
+
+          <div class="grup-form">
+            <label for="input-berat">
+              <span>Berat Badan (kg)</span>
+              <span class="nilai-badge" id="badge-berat">55 kg</span>
+            </label>
+            <div class="baris-input-angka">
+              <input type="range" id="slider-berat" min="30" max="150" step="0.5" value="55" />
+              <input type="number" id="input-berat" class="input-kecil" min="30" max="150" step="0.5" value="55" />
+            </div>
+          </div>
+
+          <div class="grup-form">
+            <label for="input-tinggi">
+              <span>Tinggi Badan (cm)</span>
+              <span class="nilai-badge" id="badge-tinggi">165 cm</span>
+            </label>
+            <div class="baris-input-angka">
+              <input type="range" id="slider-tinggi" min="120" max="210" step="0.5" value="165" />
+              <input type="number" id="input-tinggi" class="input-kecil" min="120" max="210" step="0.5" value="165" />
+            </div>
+          </div>
+
+          <div class="grup-form">
+            <label for="pilih-aktivitas">Tingkat Aktivitas Fisik Harian</label>
+            <select id="pilih-aktivitas">
+              <option value="1.2">1.20 — Sangat Ringan (Duduk belajar, minim olahraga)</option>
+              <option value="1.375" selected>1.375 — Ringan (Jalan kaki ke sekolah, olahraga 1–3x/minggu)</option>
+              <option value="1.55">1.55 — Sedang (Ekstrakurikuler olahraga 3–5x/minggu)</option>
+              <option value="1.725">1.725 — Berat (Latihan atletik/fisik intensif 6–7x/minggu)</option>
+              <option value="1.9">1.90 — Sangat Berat (Atlet pelatnas / kerja fisik berat)</option>
+            </select>
+          </div>
+
+          <div class="grup-form">
+            <label>Persamaan Metabolisme Basal (BMR)</label>
+            <div class="pilihan-rumus">
+              <div class="opsi-rumus aktif" data-rumus="mifflin">
+                <strong>Mifflin-St Jeor</strong>
+                <span>Standar Klinis Modern</span>
+              </div>
+              <div class="opsi-rumus" data-rumus="harris">
+                <strong>Harris-Benedict</strong>
+                <span>Persamaan Klasik Biologi</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="tombol-analisis" class="tombol-hitung">
+            🔬 Analisis &amp; Catat ke Jurnal (+15 XP)
+          </button>
+        </section>
+
+        <!-- Kolom Kanan: Hasil Perhitungan & Interpretasi Biologi -->
+        <section class="kartu">
+          <h2 class="judul-kartu">📊 Hasil Analisis Fisiologis</h2>
+          <p class="subjudul-kartu">Perhitungan otomatis berdasarkan standar Kemenkes RI &amp; fisiologi energi.</p>
+
+          <!-- Kartu IMT -->
+          <div class="kartu-hasil-imt">
+            <div class="baris-atas-imt">
+              <div>
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--teks-sekunder);">INDEKS MASSA TUBUH (IMT)</div>
+                <div class="angka-imt-besar" id="hasil-imt">20.2</div>
+                <div style="font-size: 0.8rem; color: var(--teks-sekunder);">kg/m&sup2; &bull; Berat Ideal: <strong id="rentang-ideal">50.4 – 68.0 kg</strong></div>
+              </div>
+              <span id="badge-status-imt" class="badge-kategori-imt" style="background: var(--hijau-muda); color: var(--hijau);">
+                Normal (Ideal)
+              </span>
+            </div>
+
+            <!-- Spektrum Visual IMT -->
+            <div class="spektrum-imt">
+              <div id="penanda-imt" class="penanda-imt" style="left: 35%;"></div>
+            </div>
+            <div class="label-skala-imt">
+              <span>Kurus (&lt;18.5)</span>
+              <span>Normal (18.5–25.0)</span>
+              <span>Gemuk (25.1–27.0)</span>
+              <span>Obesitas (&gt;27)</span>
+            </div>
+          </div>
+
+          <!-- Kartu BMR & TDEE -->
+          <div class="grid-energi">
+            <div class="kotak-energi bmr">
+              <div class="judul-energi">Metabolisme Basal (BMR)</div>
+              <div class="nilai-energi" id="hasil-bmr">1,518</div>
+              <div class="satuan-energi">kkal/hari (energi saat istirahat total)</div>
+            </div>
+            <div class="kotak-energi tdee">
+              <div class="judul-energi">Total Energi (TDEE)</div>
+              <div class="nilai-energi" id="hasil-tdee">2,087</div>
+              <div class="satuan-energi">kkal/hari (sesuai aktivitas harian)</div>
+            </div>
+          </div>
+
+          <!-- Estimasi Makronutrien (Pedoman Gizi Seimbang) -->
+          <div class="kotak-makro">
+            <div style="font-size: 0.84rem; font-weight: 800; color: var(--teks-utama);">
+              🥗 Estimasi Kebutuhan Makronutrien Harian (Gizi Seimbang)
+            </div>
+            <div class="baris-makro">
+              <div class="item-makro">
+                <strong id="gram-karbo">313 g</strong>
+                <span>Karbohidrat (60%)</span>
+              </div>
+              <div class="item-makro">
+                <strong id="gram-protein">78 g</strong>
+                <span>Protein (15%)</span>
+              </div>
+              <div class="item-makro">
+                <strong id="gram-lemak">58 g</strong>
+                <span>Lemak (25%)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Langkah Substitusi Rumus -->
+          <div class="kotak-rumus-aktif">
+            <strong>🧮 Rincian Langkah Perhitungan:</strong>
+            <div id="teks-saran-biologi" style="margin-top: 4px; color: var(--teks-sekunder);">
+              Status gizi kamu berada pada rentang optimal untuk mendukung pertumbuhan dan konsentrasi belajar di SMA.
+            </div>
+            <code id="detail-rumus-terhitung">IMT = 55 / (1.65 &times; 1.65) = 20.20 kg/m&sup2;</code>
+          </div>
+        </section>
+      </div>
     </main>
 
     <!-- ===================================================================
-         2. HALAMAN KUIS BERLANGSUNG
+         PANEL 2: MODUL EDUKASI & KONSEP BIOLOGI SMA KELAS XI
          =================================================================== -->
-    <section id="halaman-kuis" class="kartu sembunyi">
-      <div class="status-kuis">
-        <div class="info-nomor" id="teks-nomor-soal">Soal 1 dari 10</div>
-        <div class="wadah-indikator">
-          <div id="lencana-kombo" class="lencana-kombo sembunyi">🔥 Kombo 2x</div>
-          <div id="kotak-waktu" class="penghitung-waktu">
-            <span>⏱️</span>
-            <span id="tampilan-waktu">10:00</span>
+    <section id="panel-edukasi" class="panel-tab sembunyi">
+      <div class="grid-konsep">
+        <article class="kartu-konsep">
+          <span class="tag-bab">Konsep 1 &bull; Sistem Pencernaan &amp; Gizi</span>
+          <h3>Indeks Massa Tubuh (IMT)</h3>
+          <p>
+            <strong>IMT (Body Mass Index)</strong> adalah indikator skrining sederhana untuk menilai proporsionalitas antara berat badan dan tinggi badan seseorang guna mendeteksi risiko kekurangan gizi maupun obesitas.
+          </p>
+          <div class="kotak-formula-edukasi">
+            Rumus: IMT = Berat Badan (kg) &divide; [Tinggi Badan (m)]&sup2;
           </div>
-        </div>
-      </div>
+          <ul>
+            <li><strong>&lt; 18,5 kg/m&sup2;:</strong> Berat badan kurang (Kurus) — risiko defisiensi energi &amp; mikronutrien.</li>
+            <li><strong>18,5 – 25,0 kg/m&sup2;:</strong> Berat badan normal (Ideal menurut Kemenkes RI).</li>
+            <li><strong>25,1 – 27,0 kg/m&sup2;:</strong> Gemuk ringan (Kelebihan berat badan tingkat ringan).</li>
+            <li><strong>&gt; 27,0 kg/m&sup2;:</strong> Obesitas — penumpukan jaringan adiposa berlebih.</li>
+          </ul>
+        </article>
 
-      <div class="jalur-progres">
-        <div id="isi-progres" class="isi-progres"></div>
-      </div>
+        <article class="kartu-konsep">
+          <span class="tag-bab">Konsep 2 &bull; Bioenergetika Sel</span>
+          <h3>Basal Metabolic Rate (BMR)</h3>
+          <p>
+            <strong>BMR (Angka Metabolisme Basal)</strong> adalah jumlah energi minimum (dalam kilokalori) yang dibutuhkan sel-sel tubuh untuk mempertahankan fungsi vital saat istirahat total, seperti detak jantung, pernapasan, pompa ion Na&plus;/K&plus;, dan sintesis protein.
+          </p>
+          <div class="kotak-formula-edukasi">
+            Mifflin-St Jeor:<br/>
+            Laki-laki: (10 &times; BB) + (6,25 &times; TB) &minus; (5 &times; U) + 5<br/>
+            Perempuan: (10 &times; BB) + (6,25 &times; TB) &minus; (5 &times; U) &minus; 161
+          </div>
+          <ul>
+            <li><strong>Massa Otot:</strong> Jaringan otot membakar lebih banyak ATP saat istirahat dibandingkan jaringan lemak.</li>
+            <li><strong>Hormon Tiroid (Tiroksin):</strong> Mengatur laju respirasi seluler di mitokondria.</li>
+          </ul>
+        </article>
 
-      <div id="wadah-soal">
-        <span id="tag-kategori" class="tag-kategori tag-menguntungkan">Peranan Menguntungkan</span>
-        <div id="teks-pertanyaan" class="teks-pertanyaan">Memuat pertanyaan...</div>
-        <div id="daftar-pilihan" class="daftar-pilihan"></div>
-        <div id="umpan-balik-cepat" class="umpan-balik-cepat sembunyi"></div>
-      </div>
+        <article class="kartu-konsep">
+          <span class="tag-bab">Konsep 3 &bull; Keseimbangan Energi</span>
+          <h3>Total Daily Energy Expenditure (TDEE)</h3>
+          <p>
+            <strong>TDEE</strong> adalah total kalori yang dibakar tubuh selama 24 jam penuh dengan memperhitungkan BMR, efek termik makanan (TEF), serta aktivitas fisik harian.
+          </p>
+          <div class="kotak-formula-edukasi">
+            Rumus: TDEE = BMR &times; Faktor Aktivitas Fisik (1,2 s.d. 1,9)
+          </div>
+          <ul>
+            <li><strong>Keseimbangan Netral (Asupan = TDEE):</strong> Berat badan stabil.</li>
+            <li><strong>Surplus Kalori (Asupan &gt; TDEE):</strong> Kelebihan glukosa disimpan sebagai glikogen di hati/otot dan trigliserida di sel adiposa.</li>
+            <li><strong>Defisit Kalori (Asupan &lt; TDEE):</strong> Tubuh memecah cadangan glikogen dan lemak menjadi energi (ATP).</li>
+          </ul>
+        </article>
 
-      <div class="navigasi-soal">
-        <div id="daftar-nomor-kecil" class="daftar-nomor-kecil"></div>
-        <button type="button" id="tombol-lanjut" class="tombol-lanjut">Soal Berikutnya &rarr;</button>
+        <article class="kartu-konsep">
+          <span class="tag-bab">Konsep 4 &bull; Nilai Kalori Makronutrien</span>
+          <h3>Konversi Zat Makanan Menjadi Energi</h3>
+          <p>
+            Dalam sistem pencernaan manusia, makronutrien dihidrolisis menjadi monomer yang siap dioksidasi dalam respirasi seluler (glikolisis, siklus Krebs, dan transpor elektron):
+          </p>
+          <ul>
+            <li><strong>Karbohidrat (4 kkal/gram):</strong> Sumber energi utama otak dan sel darah merah dalam bentuk glukosa.</li>
+            <li><strong>Protein (4 kkal/gram):</strong> Dipecah menjadi asam amino untuk membangun enzim, hormon, dan jaringan otot.</li>
+            <li><strong>Lemak / Lipid (9 kkal/gram):</strong> Cadangan energi paling padat kalori, pelarut vitamin A, D, E, K, serta penyusun membran sel.</li>
+          </ul>
+        </article>
       </div>
     </section>
 
     <!-- ===================================================================
-         3. HALAMAN HASIL & PEMBAHASAN AKHIR
+         PANEL 3: STUDI KASUS & KUIS CEPAT METABOLISME
          =================================================================== -->
-    <section id="halaman-hasil" class="kartu sembunyi">
-      <div class="kartu-skor">
-        <div class="lencana-mapel">Laporan Hasil Evaluasi</div>
-        <div id="hasil-nama-siswa" class="nama-sertifikat">Siswa SMA Kelas X</div>
-        <p id="pesan-predikat" style="color: var(--teks-sekunder); font-size: 0.92rem;">Hasil kerja yang bagus!</p>
-
-        <div class="lingkaran-nilai">
-          <div id="angka-nilai-akhir" class="angka-nilai">100</div>
-          <div class="label-nilai">SKOR AKHIR</div>
+    <section id="panel-tantangan" class="panel-tab sembunyi">
+      <div class="kartu wadah-tantangan">
+        <div class="header-tantangan">
+          <div>
+            <h2 class="judul-kartu">🎯 Tantangan Kasus Biologi</h2>
+            <p style="font-size: 0.84rem; color: var(--teks-sekunder);">Uji kemampuanmu menganalisis kasus IMT, BMR, dan kebutuhan energi (+20 XP per jawaban benar!)</p>
+          </div>
+          <span class="nilai-badge" id="nomor-soal-kuis">Soal 1 / 5</span>
         </div>
 
-        <div class="statistik-ringkas">
-          <div class="kotak-stat">✅ Benar: <strong id="stat-benar">0</strong></div>
-          <div class="kotak-stat">❌ Salah / Kosong: <strong id="stat-salah">0</strong></div>
-          <div class="kotak-stat">🔥 Kombo Tertinggi: <strong id="stat-kombo">0</strong></div>
-          <div class="kotak-stat">⏱️ Sisa Waktu: <strong id="stat-waktu">00:00</strong></div>
+        <div id="teks-soal-kuis" class="soal-tantangan">Memuat studi kasus...</div>
+        <div id="wadah-opsi-kuis" class="opsi-tantangan"></div>
+        <div id="umpan-balik-kuis" class="umpan-balik-kuis sembunyi"></div>
+
+        <div style="display: flex; justify-content: flex-end;">
+          <button type="button" id="tombol-soal-berikutnya" class="tombol-hitung" style="width: auto; padding: 11px 22px;">
+            Soal Berikutnya &rarr;
+          </button>
         </div>
-
-        <div id="wadah-lencana" class="wadah-lencana"></div>
-      </div>
-
-      <h3 class="judul-pembahasan">Pembahasan Singkat Setiap Soal</h3>
-      <div id="daftar-pembahasan"></div>
-
-      <div class="grup-tombol-akhir">
-        <button type="button" id="tombol-ulang-acak" class="tombol-utama">
-          🔄 Main Lagi (Acak Ulang Soal)
-        </button>
-        <button type="button" id="tombol-ke-beranda" class="tombol-sekunder">
-          🏠 Ganti Nama / Mode
-        </button>
       </div>
     </section>
   </div>
 
   <script>
     /* =====================================================================
-       1. GENERATOR EFEK SUARA SINTETIS (WEB AUDIO API - TANPA FILE EKSTERNAL)
+       1. GENERATOR SUARA SINTETIS (WEB AUDIO API - MANDIRI TANPA FILE AUDIO)
        ===================================================================== */
-    class PengelolaSuara {
+    class MesinSuaraLab {
       constructor() {
         this.aktif = true;
-        this.konteks = null;
+        this.ctx = null;
       }
 
-      inisialisasi() {
-        if (!this.konteks) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) {
-            this.konteks = new AudioCtx();
+      siapkan() {
+        if (!this.ctx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            this.ctx = new AudioContextClass();
           }
         }
-        if (this.konteks && this.konteks.state === 'suspended') {
-          this.konteks.resume();
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
         }
       }
 
-      alihStatus() {
+      ubahStatus() {
         this.aktif = !this.aktif;
         if (this.aktif) {
-          this.inisialisasi();
-          this.mainkanKlik();
+          this.siapkan();
+          this.bunyiKlik();
         }
         return this.aktif;
       }
 
-      nada(frekuensi, durasi, tipe = 'sine', volume = 0.15, tunda = 0) {
+      nada(frek, durasi, gelombang = 'sine', volume = 0.14, tunda = 0) {
         if (!this.aktif) return;
-        this.inisialisasi();
-        if (!this.konteks) return;
+        this.siapkan();
+        if (!this.ctx) return;
 
-        const waktuMulai = this.konteks.currentTime + tunda;
-        const osilator = this.konteks.createOscillator();
-        const penguat = this.konteks.createGain();
+        const mulai = this.ctx.currentTime + tunda;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
 
-        osilator.type = tipe;
-        osilator.frequency.setValueAtTime(frekuensi, waktuMulai);
+        osc.type = gelombang;
+        osc.frequency.setValueAtTime(frek, mulai);
 
-        penguat.gain.setValueAtTime(volume, waktuMulai);
-        penguat.gain.exponentialRampToValueAtTime(0.001, waktuMulai + durasi);
+        gain.gain.setValueAtTime(volume, mulai);
+        gain.gain.exponentialRampToValueAtTime(0.001, mulai + durasi);
 
-        osilator.connect(penguat);
-        penguat.connect(this.konteks.destination);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
 
-        osilator.start(waktuMulai);
-        osilator.stop(waktuMulai + durasi);
+        osc.start(mulai);
+        osc.stop(mulai + durasi);
       }
 
-      mainkanKlik() {
-        this.nada(520, 0.07, 'triangle', 0.12, 0);
+      bunyiKlik() {
+        this.nada(580, 0.06, 'triangle', 0.1, 0);
       }
 
-      mainkanMulai() {
-        this.nada(440, 0.12, 'sine', 0.14, 0);
-        this.nada(554.37, 0.12, 'sine', 0.14, 0.09);
-        this.nada(659.25, 0.22, 'sine', 0.16, 0.18);
+      bunyiGeser() {
+        this.nada(420, 0.03, 'sine', 0.05, 0);
       }
 
-      mainkanBenar(kombo = 1) {
-        // Nada semakin tinggi seiring kenaikan kombo beruntun
-        const pengali = Math.min(kombo - 1, 5) * 35;
-        this.nada(523.25 + pengali, 0.12, 'triangle', 0.16, 0);
-        this.nada(659.25 + pengali, 0.22, 'triangle', 0.18, 0.09);
+      bunyiAnalisis() {
+        this.nada(440, 0.1, 'sine', 0.14, 0);
+        this.nada(554.37, 0.1, 'sine', 0.14, 0.08);
+        this.nada(659.25, 0.18, 'triangle', 0.16, 0.16);
       }
 
-      mainkanSalah() {
-        this.nada(240, 0.16, 'sawtooth', 0.1, 0);
-        this.nada(195, 0.24, 'sawtooth', 0.1, 0.12);
+      bunyiBenar() {
+        this.nada(523.25, 0.12, 'triangle', 0.16, 0);
+        this.nada(659.25, 0.12, 'triangle', 0.16, 0.09);
+        this.nada(783.99, 0.24, 'triangle', 0.18, 0.18);
       }
 
-      mainkanDetakKritis() {
-        this.nada(880, 0.05, 'sine', 0.08, 0);
-      }
-
-      mainkanSelesai(lulus) {
-        if (lulus) {
-          // Fanfare kemenangan ceria
-          this.nada(523.25, 0.14, 'triangle', 0.16, 0);
-          this.nada(659.25, 0.14, 'triangle', 0.16, 0.12);
-          this.nada(783.99, 0.14, 'triangle', 0.16, 0.24);
-          this.nada(1046.50, 0.4, 'triangle', 0.2, 0.36);
-        } else {
-          // Nada penutup lembut untuk motivasi belajar
-          this.nada(440, 0.18, 'sine', 0.13, 0);
-          this.nada(392, 0.18, 'sine', 0.13, 0.16);
-          this.nada(349.23, 0.32, 'sine', 0.14, 0.32);
-        }
+      bunyiSalah() {
+        this.nada(240, 0.15, 'sawtooth', 0.09, 0);
+        this.nada(185, 0.24, 'sawtooth', 0.09, 0.12);
       }
     }
 
-    const suara = new PengelolaSuara();
+    const suara = new MesinSuaraLab();
 
     /* =====================================================================
-       2. BANK SOAL BIOLOGI SMA KELAS X (MATERI PERANAN VIRUS)
+       2. ANIMASI PARTIKEL SELEBRASI
        ===================================================================== */
-    const BANK_SOAL_VIRUS = [
-      {
-        kategori: "Peranan Menguntungkan",
-        jenisTag: "menguntungkan",
-        pertanyaan: "Vaksin konvensional dibuat dari virus yang telah dilemahkan atau dimatikan. Tujuan utama pemberian vaksin ke dalam tubuh manusia adalah...",
-        pilihan: [
-          "Merangsang sistem imun membentuk antibodi spesifik terhadap virus tersebut",
-          "Membunuh seluruh bakteri patogen yang berada di dalam aliran darah",
-          "Menggantikan sel-sel tubuh yang rusak akibat infeksi virus sebelumnya",
-          "Menghambat pembelahan sel darah putih agar tidak terjadi peradangan",
-          "Menetralkan racun logam berat yang masuk melalui saluran pernapasan"
-        ],
-        jawabanBenar: "Merangsang sistem imun membentuk antibodi spesifik terhadap virus tersebut",
-        pembahasan: "Vaksin mengandung antigen virus yang dilemahkan/dimatikan sehingga memicu limfosit memproduksi antibodi dan sel memori tanpa menimbulkan penyakit."
-      },
-      {
-        kategori: "Peranan Menguntungkan",
-        jenisTag: "menguntungkan",
-        pertanyaan: "Dalam bidang bioteknologi kedokteran, virus dimanfaatkan sebagai vektor pada terapi gen karena kemampuannya untuk...",
-        pilihan: [
-          "Menyisipkan materi genetik baru ke dalam kromosom sel target",
-          "Membelah diri secara cepat di luar sel inang pada medium agar",
-          "Menghasilkan antibiotik alami yang dapat menghancurkan sel kanker",
-          "Mengubah sel prokariotik menjadi sel eukariotik secara permanen",
-          "Menyerap nutrisi anorganik langsung dari lingkungan sekitar"
-        ],
-        jawabanBenar: "Menyisipkan materi genetik baru ke dalam kromosom sel target",
-        pembahasan: "Virus (seperti retrovirus atau adenovirus yang dimodifikasi) memiliki kemampuan alami memasukkan materi genetiknya ke dalam sel inang, sehingga efektif membawa gen sehat dalam terapi gen."
-      },
-      {
-        kategori: "Peranan Menguntungkan",
-        jenisTag: "menguntungkan",
-        pertanyaan: "Di bidang pertanian ramah lingkungan, kelompok virus Baculovirus dimanfaatkan sebagai biopestisida karena...",
-        pilihan: [
-          "Menyerang serangga hama secara spesifik tanpa membahayakan manusia dan tanaman",
-          "Meningkatkan kadar nitrogen bebas di dalam akar tanaman kacang-kacangan",
-          "Mempercepat proses fotosintesis pada daun tanaman budidaya",
-          "Menguraikan sisa pestisida kimia menjadi senyawa organik tidak beracun",
-          "Menghambat pertumbuhan gulma di sekitar lahan persawahan"
-        ],
-        jawabanBenar: "Menyerang serangga hama secara spesifik tanpa membahayakan manusia dan tanaman",
-        pembahasan: "Baculovirus menginfeksi sistem pencernaan serangga hama (seperti ulat grayak) secara spesifik dan aman bagi organisme non-target."
-      },
-      {
-        kategori: "Peranan Menguntungkan",
-        jenisTag: "menguntungkan",
-        pertanyaan: "Protein antivirus yang diproduksi oleh sel tubuh sebagai respons terhadap infeksi virus dan berfungsi mencegah replikasi virus pada sel tetangga adalah...",
-        pilihan: [
-          "Interferon",
-          "Hemoglobin",
-          "Insulin",
-          "Kapsomer",
-          "Histamin"
-        ],
-        jawabanBenar: "Interferon",
-        pembahasan: "Interferon adalah protein yang disekresikan sel terinfeksi virus untuk memperingatkan sel-sel di sekitarnya agar menghambat replikasi virus."
-      },
-      {
-        kategori: "Peranan Menguntungkan",
-        jenisTag: "menguntungkan",
-        pertanyaan: "Terapi bakteriofag (phage therapy) kembali dikembangkan sebagai alternatif pengobatan infeksi bakteri yang kebal antibiotik karena bakteriofag bekerja dengan cara...",
-        pilihan: [
-          "Menginfeksi dan melisiskan sel bakteri patogen secara spesifik",
-          "Mengubah struktur dinding sel manusia agar tidak ditempeli bakteri",
-          "Menetralkan asam lambung yang memicu pertumbuhan bakteri",
-          "Meningkatkan suhu tubuh hingga seluruh bakteri mati terbakar",
-          "Menghambat penyerapan glukosa pada usus halus penderita"
-        ],
-        jawabanBenar: "Menginfeksi dan melisiskan sel bakteri patogen secara spesifik",
-        pembahasan: "Bakteriofag adalah virus pemakan bakteri yang menjalani siklus litik pada bakteri spesifik tanpa merusak sel tubuh manusia."
-      },
-      {
-        kategori: "Peranan Merugikan (Manusia)",
-        jenisTag: "merugikan",
-        pertanyaan: "Human Immunodeficiency Virus (HIV) sangat berbahaya bagi tubuh manusia karena virus ini secara spesifik menyerang dan merusak...",
-        pilihan: [
-          "Sel limfosit T penolong (CD4+) sehingga kekebalan tubuh menurun drastis",
-          "Sel-sel otot jantung sehingga memicu gagal jantung mendadak",
-          "Sel-sel saraf motorik di sumsum tulang belakang hingga lumpuh",
-          "Sel-sel hati sehingga menyebabkan penumpukan cairan empedu",
-          "Sel keping darah (trombosit) sehingga darah sukar membeku"
-        ],
-        jawabanBenar: "Sel limfosit T penolong (CD4+) sehingga kekebalan tubuh menurun drastis",
-        pembahasan: "HIV menghancurkan sel limfosit T helper (CD4+) yang berperan mengatur sistem imun, membuat penderita rentan terhadap infeksi oportunistik (AIDS)."
-      },
-      {
-        kategori: "Peranan Merugikan (Manusia)",
-        jenisTag: "merugikan",
-        pertanyaan: "Penyakit Demam Berdarah Dengue (DBD) disebabkan oleh virus Dengue yang ditularkan melalui vektor nyamuk Aedes aegypti. Gejala khas infeksi virus ini berkaitan dengan penurunan jumlah...",
-        pilihan: [
-          "Trombosit (keping darah) dan kebocoran plasma darah",
-          "Sel sperma dan gangguan hormon reproduksi",
-          "Enzim pencernaan di dalam lambung",
-          "Kalsium pada tulang rawan persendian",
-          "Pigmen melanin pada lapisan epidermis kulit"
-        ],
-        jawabanBenar: "Trombosit (keping darah) dan kebocoran plasma darah",
-        pembahasan: "Infeksi virus Dengue memicu trombositopenia (penurunan trombosit) dan peningkatan permeabilitas pembuluh darah yang menyebabkan kebocoran plasma."
-      },
-      {
-        kategori: "Peranan Merugikan (Manusia)",
-        jenisTag: "merugikan",
-        pertanyaan: "Virus Rabies yang ditularkan melalui gigitan hewan seperti anjing atau kelelawar menyerang sistem tubuh manusia pada bagian...",
-        pilihan: [
-          "Sistem saraf pusat (otak dan sumsum tulang belakang)",
-          "Sistem ekskresi terutama nefron ginjal",
-          "Sistem peredaran darah kecil di paru-paru",
-          "Sistem rangka dan sumsum tulang merah",
-          "Sistem pencernaan bagian usus besar"
-        ],
-        jawabanBenar: "Sistem saraf pusat (otak dan sumsum tulang belakang)",
-        pembahasan: "Rhabdovirus penyebab rabies merambat melalui saraf perifer menuju sistem saraf pusat dan menyebabkan peradangan otak (ensefalitis)."
-      },
-      {
-        kategori: "Peranan Merugikan (Hewan)",
-        jenisTag: "merugikan",
-        pertanyaan: "Peternak ayam sering mengalami kerugian besar akibat wabah penyakit Tetelo atau Newcastle Disease (NCD) yang ditandai dengan gejala leher terpuntir dan gangguan pernapasan. Penyakit ini disebabkan oleh...",
-        pilihan: [
-          "Paramyxovirus",
-          "Tobacco Mosaic Virus",
-          "Bakteriofag T4",
-          "Varicella Zoster Virus",
-          "Human Papillomavirus"
-        ],
-        jawabanBenar: "Paramyxovirus",
-        pembahasan: "Penyakit Tetelo (NCD) pada unggas disebabkan oleh Avian Paramyxovirus yang menyerang sistem pernapasan, pencernaan, dan saraf unggas."
-      },
-      {
-        kategori: "Peranan Merugikan (Hewan)",
-        jenisTag: "merugikan",
-        pertanyaan: "Penyakit Mulut dan Kuku (PMK) yang menyerang hewan ternak berkuku belah seperti sapi, kambing, dan kerbau disebabkan oleh infeksi...",
-        pilihan: [
-          "Aphthovirus dari famili Picornaviridae",
-          "Rhabdovirus dari famili Rhabdoviridae",
-          "Adenovirus yang menyerang sel daun",
-          "Retrovirus yang menyerang unggas air",
-          "Herpesvirus pada ikan air tawar"
-        ],
-        jawabanBenar: "Aphthovirus dari famili Picornaviridae",
-        pembahasan: "PMK disebabkan oleh Foot-and-Mouth Disease Virus (genus Aphthovirus) yang menimbulkan lepuh pada mulut dan teracak kaki ternak berkuku genap."
-      },
-      {
-        kategori: "Peranan Merugikan (Tumbuhan)",
-        jenisTag: "merugikan",
-        pertanyaan: "Daun tanaman tembakau dan tomat yang mengalami bercak-bercak kuning kehijauan (mosaik) sehingga menghambat proses fotosintesis disebabkan oleh infeksi...",
-        pilihan: [
-          "Tobacco Mosaic Virus (TMV)",
-          "Citrus Vein Phloem Degeneration (CVPD)",
-          "Virus Tungro pada tanaman padi",
-          "Paramyxovirus pada unggas",
-          "Baculovirus pada ulat daun"
-        ],
-        jawabanBenar: "Tobacco Mosaic Virus (TMV)",
-        pembahasan: "TMV merusak kloroplas pada sel-sel daun famili Solanaceae (tembakau, tomat, cabai) sehingga menimbulkan pola belang kuning-hijau (mosaik)."
-      },
-      {
-        kategori: "Peranan Merugikan (Tumbuhan)",
-        jenisTag: "merugikan",
-        pertanyaan: "Tanaman padi yang tumbuh kerdil dengan daun menguning kemerahan dari ujung ke pangkal akibat serangan virus Tungro ditularkan oleh serangga perantara berupa...",
-        pilihan: [
-          "Wereng hijau (Nephotettix virescens)",
-          "Kupu-kupu gajah (Attacus atlas)",
-          "Lebah madu (Apis cerana)",
-          "Kumbang tanduk (Oryctes rhinoceros)",
-          "Capung jarum (Zygoptera)"
-        ],
-        jawabanBenar: "Wereng hijau (Nephotettix virescens)",
-        pembahasan: "Penyakit Tungro disebabkan oleh kombinasi dua virus (RTBV dan RTSV) yang ditularkan secara semipersisten oleh vektor wereng hijau."
-      }
-    ];
-
-    /* =====================================================================
-       3. FUNGSI BANTU PENGACAKAN (FISHER-YATES SHUFFLE) & FORMAT WAKTU
-       ===================================================================== */
-    function acakArray(arrayAsli) {
-      const salinan = [...arrayAsli];
-      for (let i = salinan.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
-      }
-      return salinan;
-    }
-
-    function formatWaktu(detikTotal) {
-      const menit = Math.floor(detikTotal / 60);
-      const detik = detikTotal % 60;
-      return `${String(menit).padStart(2, '0')}:${String(detik).padStart(2, '0')}`;
-    }
-
-    /* =====================================================================
-       4. ANIMASI KONFETI (UNTUK SKOR TINGGI)
-       ===================================================================== */
-    function luncurkanKonfeti() {
-      const kanvas = document.getElementById('kanvas-konfeti');
+    function percikanPartikel() {
+      const kanvas = document.getElementById('kanvas-partikel');
       const ctx = kanvas.getContext('2d');
       kanvas.width = window.innerWidth;
       kanvas.height = window.innerHeight;
 
-      const warnaKonfeti = ['#0f766e', '#2563eb', '#16a34a', '#f59e0b', '#ec4899'];
-      const partikel = Array.from({ length: 90 }, () => ({
+      const warna = ['#0d9488', '#2563eb', '#16a34a', '#f59e0b', '#8b5cf6'];
+      const titik = Array.from({ length: 65 }, () => ({
         x: Math.random() * kanvas.width,
-        y: Math.random() * kanvas.height - kanvas.height,
-        ukuran: Math.random() * 7 + 5,
-        warna: warnaKonfeti[Math.floor(Math.random() * warnaKonfeti.length)],
-        kecepatanY: Math.random() * 3 + 2,
-        kecepatanX: (Math.random() - 0.5) * 2,
-        rotasi: Math.random() * 360
+        y: Math.random() * kanvas.height * 0.4 - 40,
+        r: Math.random() * 6 + 4,
+        c: warna[Math.floor(Math.random() * warna.length)],
+        vy: Math.random() * 3 + 2,
+        vx: (Math.random() - 0.5) * 2.5
       }));
 
-      let frame = 0;
-      function gambar() {
+      let langkah = 0;
+      function animasi() {
         ctx.clearRect(0, 0, kanvas.width, kanvas.height);
-        partikel.forEach((p) => {
-          p.y += p.kecepatanY;
-          p.x += p.kecepatanX;
-          p.rotasi += 4;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rotasi * Math.PI) / 180);
-          ctx.fillStyle = p.warna;
-          ctx.fillRect(-p.ukuran / 2, -p.ukuran / 2, p.ukuran, p.ukuran * 0.6);
-          ctx.restore();
+        titik.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
         });
-        frame++;
-        if (frame < 160) {
-          requestAnimationFrame(gambar);
+        langkah++;
+        if (langkah < 110) {
+          requestAnimationFrame(animasi);
         } else {
           ctx.clearRect(0, 0, kanvas.width, kanvas.height);
         }
       }
-      gambar();
+      animasi();
     }
 
     /* =====================================================================
-       5. STATE UTAMA APLIKASI KUIS
+       3. SISTEM POIN XP & KONTROL HEADER / TAB
        ===================================================================== */
-    const stateKuis = {
-      namaSiswa: 'Siswa SMA Kelas X',
-      kelasSiswa: '',
-      jumlahSoal: 10,
-      waktuAwal: 600,
-      sisaWaktu: 600,
-      timerId: null,
-      soalAktif: [],
-      indeksSekarang: 0,
-      jawabanPengguna: [], // Menyimpan teks jawaban yang dipilih pengguna
-      komboSekarang: 0,
-      komboTertinggi: 0
-    };
+    let totalXP = 0;
+    function tambahXP(jumlah) {
+      totalXP += jumlah;
+      document.getElementById('skor-xp').textContent = `${totalXP} XP`;
+    }
 
-    /* =====================================================================
-       6. REFERENSI ELEMEN DOM
-       ===================================================================== */
-    const elHalamanBeranda = document.getElementById('halaman-beranda');
-    const elHalamanKuis = document.getElementById('halaman-kuis');
-    const elHalamanHasil = document.getElementById('halaman-hasil');
-    const elTombolSuara = document.getElementById('tombol-suara');
-
-    // Kontrol Suara
-    elTombolSuara.addEventListener('click', () => {
-      const aktif = suara.alihStatus();
+    document.getElementById('tombol-suara').addEventListener('click', () => {
+      const aktif = suara.ubahStatus();
       document.getElementById('ikon-suara').textContent = aktif ? '🔊' : '🔇';
       document.getElementById('label-suara').textContent = aktif ? 'Suara Aktif' : 'Suara Bisu';
-      elTombolSuara.classList.toggle('bisu', !aktif);
+      document.getElementById('tombol-suara').classList.toggle('bisu', !aktif);
     });
 
-    // Pilihan Paket Mode Soal
-    document.querySelectorAll('.kartu-mode').forEach((kartu) => {
-      kartu.addEventListener('click', () => {
-        suara.mainkanKlik();
-        document.querySelectorAll('.kartu-mode').forEach((k) => k.classList.remove('aktif'));
-        kartu.classList.add('aktif');
-        stateKuis.jumlahSoal = parseInt(kartu.dataset.jumlah, 10);
-        stateKuis.waktuAwal = parseInt(kartu.dataset.waktu, 10);
-      });
-    });
+    document.querySelectorAll('.tombol-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        suara.bunyiKlik();
+        document.querySelectorAll('.tombol-tab').forEach((b) => b.classList.remove('aktif'));
+        btn.classList.add('aktif');
 
-    // Tombol Mulai Kuis
-    document.getElementById('tombol-mulai').addEventListener('click', () => {
-      const inputNama = document.getElementById('input-nama').value.trim();
-      const inputKelas = document.getElementById('input-kelas').value.trim();
-      stateKuis.namaSiswa = inputNama || 'Siswa SMA Kelas X';
-      stateKuis.kelasSiswa = inputKelas;
-      mulaiKuisBaru();
-    });
-
-    document.getElementById('tombol-ulang-acak').addEventListener('click', () => {
-      mulaiKuisBaru();
-    });
-
-    document.getElementById('tombol-ke-beranda').addEventListener('click', () => {
-      suara.mainkanKlik();
-      hentikanTimer();
-      elHalamanHasil.classList.add('sembunyi');
-      elHalamanKuis.classList.add('sembunyi');
-      elHalamanBeranda.classList.remove('sembunyi');
-    });
-
-    /* =====================================================================
-       7. LOGIKA INTI PELAKSANAAN KUIS
-       ===================================================================== */
-    function mulaiKuisBaru() {
-      suara.mainkanMulai();
-      hentikanTimer();
-
-      // Acak urutan bank soal lalu ambil sejumlah paket yang dipilih
-      const soalTeracak = acakArray(BANK_SOAL_VIRUS).slice(0, stateKuis.jumlahSoal);
-
-      // Acak susunan pilihan jawaban A-E pada setiap soal
-      stateKuis.soalAktif = soalTeracak.map((item) => ({
-        ...item,
-        pilihanAcak: acakArray(item.pilihan)
-      }));
-
-      stateKuis.indeksSekarang = 0;
-      stateKuis.jawabanPengguna = new Array(stateKuis.jumlahSoal).fill(null);
-      stateKuis.komboSekarang = 0;
-      stateKuis.komboTertinggi = 0;
-      stateKuis.sisaWaktu = stateKuis.waktuAwal;
-
-      // Pindah tampilan ke halaman kuis
-      elHalamanBeranda.classList.add('sembunyi');
-      elHalamanHasil.classList.add('sembunyi');
-      elHalamanKuis.classList.remove('sembunyi');
-
-      perbaruiTampilanKombo();
-      mulaiHitungMundur();
-      tampilkanSoal(0);
-    }
-
-    function mulaiHitungMundur() {
-      const elKotakWaktu = document.getElementById('kotak-waktu');
-      const elTampilanWaktu = document.getElementById('tampilan-waktu');
-
-      const perbaruiVisualWaktu = () => {
-        elTampilanWaktu.textContent = formatWaktu(stateKuis.sisaWaktu);
-        elKotakWaktu.classList.remove('peringatan', 'kritis');
-        if (stateKuis.sisaWaktu <= 15) {
-          elKotakWaktu.classList.add('kritis');
-        } else if (stateKuis.sisaWaktu <= 60) {
-          elKotakWaktu.classList.add('peringatan');
-        }
-      };
-
-      perbaruiVisualWaktu();
-
-      stateKuis.timerId = setInterval(() => {
-        stateKuis.sisaWaktu--;
-        perbaruiVisualWaktu();
-
-        if (stateKuis.sisaWaktu <= 15 && stateKuis.sisaWaktu > 0) {
-          suara.mainkanDetakKritis();
-        }
-
-        if (stateKuis.sisaWaktu <= 0) {
-          hentikanTimer();
-          selesaikanKuis();
-        }
-      }, 1000);
-    }
-
-    function hentikanTimer() {
-      if (stateKuis.timerId) {
-        clearInterval(stateKuis.timerId);
-        stateKuis.timerId = null;
-      }
-    }
-
-    function perbaruiTampilanKombo() {
-      const elKombo = document.getElementById('lencana-kombo');
-      if (stateKuis.komboSekarang >= 2) {
-        elKombo.textContent = `🔥 Kombo ${stateKuis.komboSekarang}x`;
-        elKombo.classList.remove('sembunyi');
-        elKombo.classList.add('lonjak');
-        setTimeout(() => elKombo.classList.remove('lonjak'), 220);
-      } else {
-        elKombo.classList.add('sembunyi');
-      }
-    }
-
-    function tampilkanSoal(indeks) {
-      stateKuis.indeksSekarang = indeks;
-      const total = stateKuis.soalAktif.length;
-      const dataSoal = stateKuis.soalAktif[indeks];
-      const jawabanTersimpan = stateKuis.jawabanPengguna[indeks];
-
-      // Perbarui header & bilah kemajuan
-      document.getElementById('teks-nomor-soal').textContent = `Soal ${indeks + 1} dari ${total}`;
-      const jumlahTerjawab = stateKuis.jawabanPengguna.filter((j) => j !== null).length;
-      document.getElementById('isi-progres').style.width = `${(jumlahTerjawab / total) * 100}%`;
-
-      // Perbarui kategori & teks soal
-      const elTag = document.getElementById('tag-kategori');
-      elTag.textContent = dataSoal.kategori;
-      elTag.className = `tag-kategori ${dataSoal.jenisTag === 'menguntungkan' ? 'tag-menguntungkan' : 'tag-merugikan'}`;
-      document.getElementById('teks-pertanyaan').textContent = dataSoal.pertanyaan;
-
-      // Render pilihan jawaban A - E
-      const elDaftarPilihan = document.getElementById('daftar-pilihan');
-      elDaftarPilihan.innerHTML = '';
-      const hurufLabel = ['A', 'B', 'C', 'D', 'E'];
-
-      dataSoal.pilihanAcak.forEach((teksOpsi, idxOpsi) => {
-        const tombol = document.createElement('button');
-        tombol.type = 'button';
-        tombol.className = 'tombol-pilihan';
-        tombol.innerHTML = `
-          <span class="huruf-opsi">${hurufLabel[idxOpsi]}</span>
-          <span>${teksOpsi}</span>
-        `;
-
-        // Jika soal ini sudah pernah dijawab, tampilkan status benar/salah
-        if (jawabanTersimpan !== null) {
-          tombol.disabled = true;
-          if (teksOpsi === dataSoal.jawabanBenar) {
-            tombol.classList.add('benar');
-          } else if (teksOpsi === jawabanTersimpan) {
-            tombol.classList.add('salah');
-          }
-        } else {
-          tombol.addEventListener('click', () => pilihJawaban(teksOpsi));
-        }
-
-        elDaftarPilihan.appendChild(tombol);
-      });
-
-      // Tampilkan umpan balik langsung bila sudah dijawab
-      const elUmpanBalik = document.getElementById('umpan-balik-cepat');
-      if (jawabanTersimpan !== null) {
-        const apakahBenar = jawabanTersimpan === dataSoal.jawabanBenar;
-        elUmpanBalik.className = `umpan-balik-cepat ${apakahBenar ? 'benar' : 'salah'}`;
-        elUmpanBalik.innerHTML = apakahBenar
-          ? `<strong>✅ Tepat Sekali!</strong> ${dataSoal.pembahasan}`
-          : `<strong>❌ Kurang Tepat.</strong> Jawaban benar: <em>${dataSoal.jawabanBenar}</em>.<br>${dataSoal.pembahasan}`;
-        elUmpanBalik.classList.remove('sembunyi');
-      } else {
-        elUmpanBalik.classList.add('sembunyi');
-      }
-
-      // Render indikator navigasi nomor kecil
-      renderNavigasiNomor();
-
-      // Atur label tombol lanjut/selesai
-      const elTombolLanjut = document.getElementById('tombol-lanjut');
-      if (indeks === total - 1) {
-        elTombolLanjut.textContent = 'Selesai & Lihat Skor 🏁';
-      } else {
-        elTombolLanjut.textContent = 'Soal Berikutnya →';
-      }
-    }
-
-    function pilihJawaban(teksOpsiDipilih) {
-      const idx = stateKuis.indeksSekarang;
-      if (stateKuis.jawabanPengguna[idx] !== null) return;
-
-      stateKuis.jawabanPengguna[idx] = teksOpsiDipilih;
-      const dataSoal = stateKuis.soalAktif[idx];
-      const apakahBenar = teksOpsiDipilih === dataSoal.jawabanBenar;
-
-      if (apakahBenar) {
-        stateKuis.komboSekarang++;
-        if (stateKuis.komboSekarang > stateKuis.komboTertinggi) {
-          stateKuis.komboTertinggi = stateKuis.komboSekarang;
-        }
-        suara.mainkanBenar(stateKuis.komboSekarang);
-      } else {
-        stateKuis.komboSekarang = 0;
-        suara.mainkanSalah();
-      }
-
-      perbaruiTampilanKombo();
-      tampilkanSoal(idx);
-    }
-
-    function renderNavigasiNomor() {
-      const wadah = document.getElementById('daftar-nomor-kecil');
-      wadah.innerHTML = '';
-
-      stateKuis.soalAktif.forEach((soal, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'titik-nomor';
-        btn.textContent = i + 1;
-
-        if (i === stateKuis.indeksSekarang) {
-          btn.classList.add('aktif');
-        } else if (stateKuis.jawabanPengguna[i] !== null) {
-          const benar = stateKuis.jawabanPengguna[i] === soal.jawabanBenar;
-          btn.classList.add(benar ? 'benar' : 'salah');
-        }
-
-        btn.addEventListener('click', () => {
-          suara.mainkanKlik();
-          tampilkanSoal(i);
+        const targetId = btn.dataset.target;
+        document.querySelectorAll('.panel-tab').forEach((panel) => {
+          panel.classList.toggle('sembunyi', panel.id !== targetId);
         });
 
-        wadah.appendChild(btn);
+        if (targetId === 'panel-edukasi' && !sudahBacaEdukasi) {
+          sudahBacaEdukasi = true;
+          tambahXP(10);
+        }
+      });
+    });
+
+    let sudahBacaEdukasi = false;
+
+    /* =====================================================================
+       4. LOGIKA KALKULATOR BIOLOGI (IMT, BMR, TDEE & MAKRONUTRIEN)
+       ===================================================================== */
+    const stateKalkulator = {
+      gender: 'laki',
+      usia: 16,
+      berat: 55,
+      tinggi: 165,
+      aktivitas: 1.375,
+      rumus: 'mifflin'
+    };
+
+    // Sinkronisasi Slider & Input Angka
+    function hubungkanSliderDanInput(idSlider, idInput, idBadge, keyState, satuan) {
+      const elSlider = document.getElementById(idSlider);
+      const elInput = document.getElementById(idInput);
+      const elBadge = document.getElementById(idBadge);
+
+      elSlider.addEventListener('input', () => {
+        const val = parseFloat(elSlider.value);
+        elInput.value = val;
+        elBadge.textContent = `${val} ${satuan}`;
+        stateKalkulator[keyState] = val;
+        suara.bunyiGeser();
+        hitungDanTampilkan();
+      });
+
+      elInput.addEventListener('input', () => {
+        let val = parseFloat(elInput.value);
+        if (isNaN(val)) return;
+        const min = parseFloat(elSlider.min);
+        const max = parseFloat(elSlider.max);
+        val = Math.min(Math.max(val, min), max);
+        elSlider.value = val;
+        elBadge.textContent = `${val} ${satuan}`;
+        stateKalkulator[keyState] = val;
+        hitungDanTampilkan();
       });
     }
 
-    document.getElementById('tombol-lanjut').addEventListener('click', () => {
-      suara.mainkanKlik();
-      const total = stateKuis.soalAktif.length;
-      if (stateKuis.indeksSekarang < total - 1) {
-        tampilkanSoal(stateKuis.indeksSekarang + 1);
-      } else {
-        selesaikanKuis();
-      }
+    hubungkanSliderDanInput('slider-usia', 'input-usia', 'badge-usia', 'usia', 'tahun');
+    hubungkanSliderDanInput('slider-berat', 'input-berat', 'badge-berat', 'berat', 'kg');
+    hubungkanSliderDanInput('slider-tinggi', 'input-tinggi', 'badge-tinggi', 'tinggi', 'cm');
+
+    // Pilihan Jenis Kelamin
+    document.querySelectorAll('.tombol-gender').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        suara.bunyiKlik();
+        document.querySelectorAll('.tombol-gender').forEach((b) => b.classList.remove('aktif'));
+        btn.classList.add('aktif');
+        stateKalkulator.gender = btn.dataset.gender;
+        hitungDanTampilkan();
+      });
     });
 
+    // Pilihan Tingkat Aktivitas
+    document.getElementById('pilih-aktivitas').addEventListener('change', (e) => {
+      suara.bunyiKlik();
+      stateKalkulator.aktivitas = parseFloat(e.target.value);
+      hitungDanTampilkan();
+    });
+
+    // Pilihan Persamaan BMR
+    document.querySelectorAll('.opsi-rumus').forEach((opsi) => {
+      opsi.addEventListener('click', () => {
+        suara.bunyiKlik();
+        document.querySelectorAll('.opsi-rumus').forEach((o) => o.classList.remove('aktif'));
+        opsi.classList.add('aktif');
+        stateKalkulator.rumus = opsi.dataset.rumus;
+        hitungDanTampilkan();
+      });
+    });
+
+    // Tombol Catat Analisis (+XP)
+    document.getElementById('tombol-analisis').addEventListener('click', () => {
+      suara.bunyiAnalisis();
+      tambahXP(15);
+      percikanPartikel();
+    });
+
+    function hitungDanTampilkan() {
+      const { gender, usia, berat, tinggi, aktivitas, rumus } = stateKalkulator;
+      const tinggiMeter = tinggi / 100;
+
+      // 1. Hitung IMT
+      const imt = berat / (tinggiMeter * tinggiMeter);
+      const imtBulat = imt.toFixed(1);
+
+      // Rentang berat badan normal (IMT 18.5 - 25.0)
+      const beratMinIdeal = (18.5 * tinggiMeter * tinggiMeter).toFixed(1);
+      const beratMaxIdeal = (25.0 * tinggiMeter * tinggiMeter).toFixed(1);
+
+      // Kategori IMT Kemenkes RI
+      let kategori = '';
+      let warnaTeks = '';
+      let warnaLatar = '';
+      let saranBiologi = '';
+
+      if (imt < 18.5) {
+        kategori = 'Kurus (Underweight)';
+        warnaTeks = '#0369a1';
+        warnaLatar = '#e0f2fe';
+        saranBiologi = 'Asupan energi masih di bawah kebutuhan optimal. Tingkatkan konsumsi karbohidrat kompleks dan protein untuk mendukung pembentukan jaringan tubuh.';
+      } else if (imt <= 25.0) {
+        kategori = 'Normal (Ideal)';
+        warnaTeks = '#15803d';
+        warnaLatar = '#dcfce7';
+        saranBiologi = 'Status gizi berada pada rentang ideal! Pertahankan pola makan gizi seimbang dan aktivitas fisik teratur untuk menjaga homeostasis metabolisme.';
+      } else if (imt <= 27.0) {
+        kategori = 'Gemuk Ringan';
+        warnaTeks = '#b45309';
+        warnaLatar = '#fef3c7';
+        saranBiologi = 'Terdapat sedikit kelebihan cadangan energi (jaringan adiposa). Seimbangkan asupan kalori dengan aktivitas aerobik rutin.';
+      } else {
+        kategori = 'Obesitas';
+        warnaTeks = '#b91c1c';
+        warnaLatar = '#fee2e2';
+        saranBiologi = 'Penumpukan lemak berlebih berisiko mengganggu metabolisme glukosa dan kardiovaskular. Disarankan mengatur porsi kalori bertahap dan olahraga rutin.';
+      }
+
+      // Posisi penanda spektrum IMT (rentang visual 14 - 34)
+      const persentasePosisi = Math.min(Math.max(((imt - 14) / (34 - 14)) * 100, 3), 97);
+
+      // 2. Hitung BMR
+      let bmr = 0;
+      let teksRumus = '';
+
+      if (rumus === 'mifflin') {
+        if (gender === 'laki') {
+          bmr = (10 * berat) + (6.25 * tinggi) - (5 * usia) + 5;
+          teksRumus = `Mifflin (L): (10×${berat}) + (6.25×${tinggi}) - (5×${usia}) + 5 = ${Math.round(bmr)} kkal`;
+        } else {
+          bmr = (10 * berat) + (6.25 * tinggi) - (5 * usia) - 161;
+          teksRumus = `Mifflin (P): (10×${berat}) + (6.25×${tinggi}) - (5×${usia}) - 161 = ${Math.round(bmr)} kkal`;
+        }
+      } else {
+        if (gender === 'laki') {
+          bmr = 66.5 + (13.75 * berat) + (5.003 * tinggi) - (6.75 * usia);
+          teksRumus = `Harris-Benedict (L): 66.5 + (13.75×${berat}) + (5.003×${tinggi}) - (6.75×${usia}) = ${Math.round(bmr)} kkal`;
+        } else {
+          bmr = 655.1 + (9.563 * berat) + (1.850 * tinggi) - (4.676 * usia);
+          teksRumus = `Harris-Benedict (P): 655.1 + (9.563×${berat}) + (1.85×${tinggi}) - (4.676×${usia}) = ${Math.round(bmr)} kkal`;
+        }
+      }
+
+      const bmrBulat = Math.round(bmr);
+      const tdeeBulat = Math.round(bmr * aktivitas);
+
+      // 3. Estimasi Makronutrien Harian (Karbohidrat 60% / 4 kkal, Protein 15% / 4 kkal, Lemak 25% / 9 kkal)
+      const gramKarbo = Math.round((tdeeBulat * 0.60) / 4);
+      const gramProtein = Math.round((tdeeBulat * 0.15) / 4);
+      const gramLemak = Math.round((tdeeBulat * 0.25) / 9);
+
+      // Perbarui Tampilan DOM
+      document.getElementById('hasil-imt').textContent = imtBulat;
+      document.getElementById('rentang-ideal').textContent = `${beratMinIdeal} – ${beratMaxIdeal} kg`;
+
+      const elBadgeStatus = document.getElementById('badge-status-imt');
+      elBadgeStatus.textContent = kategori;
+      elBadgeStatus.style.color = warnaTeks;
+      elBadgeStatus.style.background = warnaLatar;
+
+      document.getElementById('penanda-imt').style.left = `${persentasePosisi}%`;
+      document.getElementById('hasil-bmr').textContent = bmrBulat.toLocaleString('id-ID');
+      document.getElementById('hasil-tdee').textContent = tdeeBulat.toLocaleString('id-ID');
+
+      document.getElementById('gram-karbo').textContent = `${gramKarbo} g`;
+      document.getElementById('gram-protein').textContent = `${gramProtein} g`;
+      document.getElementById('gram-lemak').textContent = `${gramLemak} g`;
+
+      document.getElementById('teks-saran-biologi').textContent = saranBiologi;
+      document.getElementById('detail-rumus-terhitung').textContent =
+        `IMT = ${berat} / (${tinggiMeter.toFixed(2)})² = ${imtBulat} kg/m²  |  ${teksRumus}`;
+    }
+
     /* =====================================================================
-       8. PERHITUNGAN SKOR & PEMBAHASAN AKHIR
+       5. BANK STUDI KASUS & KUIS CEPAT METABOLISME (SMA KELAS XI)
        ===================================================================== */
-    function selesaikanKuis() {
-      hentikanTimer();
+    const BANK_KASUS_BIOLOGI = [
+      {
+        soal: "1. Dimas (siswa kelas XI) memiliki berat badan 64 kg dan tinggi badan 160 cm (1,6 m). Berapakah nilai IMT Dimas dan termasuk kategori manakah ia menurut standar Kemenkes RI?",
+        opsi: [
+          "25,0 kg/m² — Kategori Normal (batas atas ideal)",
+          "20,0 kg/m² — Kategori Kurus (Underweight)",
+          "28,5 kg/m² — Kategori Obesitas",
+          "22,4 kg/m² — Kategori Gemuk Ringan"
+        ],
+        benar: 0,
+        penjelasan: "IMT = 64 / (1,6 × 1,6) = 64 / 2,56 = 25,0 kg/m². Nilai 18,5–25,0 kg/m² termasuk kategori Normal menurut Kemenkes RI."
+      },
+      {
+        soal: "2. Mengapa laki-laki remaja umumnya memiliki nilai Basal Metabolic Rate (BMR) lebih tinggi dibandingkan perempuan dengan usia, berat, dan tinggi yang sama?",
+        opsi: [
+          "Proporsi massa otot rangka pada laki-laki lebih besar dan secara metabolik membutuhkan lebih banyak ATP saat istirahat",
+          "Laki-laki tidak memiliki jaringan lemak sama sekali di bawah lapisan kulitnya",
+          "Suhu tubuh normal laki-laki selalu 3°C lebih tinggi daripada perempuan",
+          "Enzim pencernaan pada perempuan hanya bekerja pada siang hari"
+        ],
+        benar: 0,
+        penjelasan: "Sel-sel otot rangka memiliki kepadatan mitokondria tinggi dan aktivitas pompa ion yang aktif terus-menerus sehingga membakar lebih banyak energi basal dibandingkan jaringan lemak."
+      },
+      {
+        soal: "3. Sari memiliki BMR sebesar 1.400 kkal/hari dan aktif mengikuti latihan ekstrakurikuler basket 4 kali seminggu (faktor aktivitas sedang = 1,55). Berapa total kebutuhan energi harian (TDEE) Sari?",
+        opsi: [
+          "2.170 kkal/hari",
+          "1.680 kkal/hari",
+          "2.660 kkal/hari",
+          "1.925 kkal/hari"
+        ],
+        benar: 0,
+        penjelasan: "TDEE = BMR × Faktor Aktivitas = 1.400 × 1,55 = 2.170 kkal/hari."
+      },
+      {
+        soal: "4. Dalam menu makan siang seorang atlet remaja terdapat 100 gram karbohidrat, 30 gram protein, dan 20 gram lemak. Berapa total energi (kkal) yang dihasilkan dari hidangan tersebut?",
+        opsi: [
+          "700 kkal",
+          "600 kkal",
+          "850 kkal",
+          "540 kkal"
+        ],
+        benar: 0,
+        penjelasan: "Energi = (100 g × 4 kkal) + (30 g × 4 kkal) + (20 g × 9 kkal) = 400 + 120 + 180 = 700 kkal."
+      },
+      {
+        soal: "5. Apa yang terjadi secara fisiologis apabila seseorang secara terus-menerus mengonsumsi kalori harian jauh di bawah nilai BMR-nya?",
+        opsi: [
+          "Tubuh menurunkan laju metabolisme basal sebagai respons adaptasi serta memecah cadangan glikogen, lemak, dan protein otot",
+          "Produksi hormon tiroksin meningkat drastis sehingga detak jantung menjadi sangat cepat",
+          "Sel-sel tubuh berhenti melakukan respirasi seluler dan menggantinya dengan fermentasi alkohol",
+          "Nilai IMT akan otomatis naik karena air tertahan di dalam pembuluh darah"
+        ],
+        benar: 0,
+        penjelasan: "Defisit energi ekstrem di bawah BMR memicu respons hemat energi tubuh (adaptasi metabolik) dan katabolisme cadangan energi serta jaringan otot."
+      }
+    ];
 
-      const totalSoal = stateKuis.soalAktif.length;
-      let jumlahBenar = 0;
+    let indeksKuis = 0;
+    let sudahJawabKuis = false;
 
-      stateKuis.soalAktif.forEach((soal, i) => {
-        if (stateKuis.jawabanPengguna[i] === soal.jawabanBenar) {
-          jumlahBenar++;
+    function muatSoalKuis(idx) {
+      indeksKuis = idx;
+      sudahJawabKuis = false;
+      const data = BANK_KASUS_BIOLOGI[idx];
+
+      document.getElementById('nomor-soal-kuis').textContent = `Soal ${idx + 1} / ${BANK_KASUS_BIOLOGI.length}`;
+      document.getElementById('teks-soal-kuis').textContent = data.soal;
+
+      const wadahOpsi = document.getElementById('wadah-opsi-kuis');
+      wadahOpsi.innerHTML = '';
+
+      const huruf = ['A', 'B', 'C', 'D'];
+      data.opsi.forEach((teksOpsi, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tombol-opsi-kuis';
+        btn.innerHTML = `<strong>${huruf[i]}.</strong> ${teksOpsi}`;
+        btn.addEventListener('click', () => periksaJawabanKuis(i, btn));
+        wadahOpsi.appendChild(btn);
+      });
+
+      const elUmpan = document.getElementById('umpan-balik-kuis');
+      elUmpan.classList.add('sembunyi');
+
+      const btnNext = document.getElementById('tombol-soal-berikutnya');
+      btnNext.textContent = idx === BANK_KASUS_BIOLOGI.length - 1 ? 'Ulangi dari Soal 1 🔄' : 'Soal Berikutnya →';
+    }
+
+    function periksaJawabanKuis(pilihanIdx, tombolDipilih) {
+      if (sudahJawabKuis) return;
+      sudahJawabKuis = true;
+
+      const data = BANK_KASUS_BIOLOGI[indeksKuis];
+      const semuaTombol = document.querySelectorAll('.tombol-opsi-kuis');
+      semuaTombol.forEach((t, i) => {
+        t.disabled = true;
+        if (i === data.benar) {
+          t.classList.add('benar');
         }
       });
 
-      const jumlahSalah = totalSoal - jumlahBenar;
-      const skorAkhir = Math.round((jumlahBenar / totalSoal) * 100);
+      const elUmpan = document.getElementById('umpan-balik-kuis');
+      elUmpan.classList.remove('sembunyi', 'benar', 'salah');
 
-      // Efek suara & konfeti sesuai pencapaian
-      suara.mainkanSelesai(skorAkhir >= 70);
-      if (skorAkhir >= 70) {
-        luncurkanKonfeti();
-      }
-
-      // Tampilkan identitas dan skor
-      const identitasLengkap = stateKuis.kelasSiswa
-        ? `${stateKuis.namaSiswa} (${stateKuis.kelasSiswa})`
-        : stateKuis.namaSiswa;
-      document.getElementById('hasil-nama-siswa').textContent = identitasLengkap;
-      document.getElementById('angka-nilai-akhir').textContent = skorAkhir;
-      document.getElementById('stat-benar').textContent = jumlahBenar;
-      document.getElementById('stat-salah').textContent = jumlahSalah;
-      document.getElementById('stat-kombo').textContent = `${stateKuis.komboTertinggi}x`;
-      document.getElementById('stat-waktu').textContent = formatWaktu(stateKuis.sisaWaktu);
-
-      // Pesan predikat
-      let predikat = '';
-      if (skorAkhir === 100) {
-        predikat = 'Luar biasa! Pemahamanmu tentang peranan virus sempurna!';
-      } else if (skorAkhir >= 80) {
-        predikat = 'Hebat! Kamu sudah menguasai sebagian besar materi peranan virus.';
-      } else if (skorAkhir >= 70) {
-        predikat = 'Bagus! Nilai sudah melampaui kriteria ketuntasan, terus tingkatkan.';
+      if (pilihanIdx === data.benar) {
+        suara.bunyiBenar();
+        tambahXP(20);
+        percikanPartikel();
+        elUmpan.classList.add('benar');
+        elUmpan.innerHTML = `<strong>✅ Tepat Sekali (+20 XP)!</strong><br/>${data.penjelasan}`;
       } else {
-        predikat = 'Tetap semangat! Pelajari pembahasan di bawah lalu coba ulangi kuisnya.';
+        suara.bunyiSalah();
+        tombolDipilih.classList.add('salah');
+        elUmpan.classList.add('salah');
+        elUmpan.innerHTML = `<strong>❌ Kurang Tepat.</strong><br/>${data.penjelasan}`;
       }
-      document.getElementById('pesan-predikat').textContent = predikat;
-
-      // Lencana pencapaian (Badges)
-      const wadahLencana = document.getElementById('wadah-lencana');
-      wadahLencana.innerHTML = '';
-      const lencanaDidapat = [];
-
-      if (skorAkhir === 100) lencanaDidapat.push('🏆 Skor Sempurna 100');
-      if (skorAkhir >= 80) lencanaDidapat.push('🧬 Ahli Virologi Muda');
-      if (stateKuis.komboTertinggi >= 3) lencanaDidapat.push(`🔥 Kombo ${stateKuis.komboTertinggi}x Beruntun`);
-      if (stateKuis.sisaWaktu >= stateKuis.waktuAwal * 0.5 && skorAkhir >= 70) {
-        lencanaDidapat.push('⚡ Peneliti Kilat');
-      }
-
-      lencanaDidapat.forEach((teksLencana) => {
-        const span = document.createElement('span');
-        span.className = 'lencana-prestasi';
-        span.textContent = teksLencana;
-        wadahLencana.appendChild(span);
-      });
-
-      // Render daftar pembahasan lengkap setiap soal
-      const wadahPembahasan = document.getElementById('daftar-pembahasan');
-      wadahPembahasan.innerHTML = '';
-
-      stateKuis.soalAktif.forEach((soal, i) => {
-        const jawabanSiswa = stateKuis.jawabanPengguna[i];
-        const benar = jawabanSiswa === soal.jawabanBenar;
-
-        const item = document.createElement('div');
-        item.className = `item-pembahasan ${benar ? 'benar' : 'salah'}`;
-        item.innerHTML = `
-          <div class="header-pembahasan">
-            <strong>Soal #${i + 1} &bull; ${soal.kategori}</strong>
-            <span class="status-jawaban ${benar ? 'benar' : 'salah'}">
-              ${benar ? '✅ Benar' : (jawabanSiswa ? '❌ Salah' : '⏳ Tidak Dijawab')}
-            </span>
-          </div>
-          <div class="soal-review">${soal.pertanyaan}</div>
-          <div class="detail-jawaban">
-            Jawaban kamu: <strong>${jawabanSiswa || 'Tidak dijawab'}</strong><br/>
-            Kunci jawaban: <strong style="color: var(--hijau);">${soal.jawabanBenar}</strong>
-          </div>
-          <div class="kotak-penjelasan">
-            <strong>💡 Pembahasan:</strong> ${soal.pembahasan}
-          </div>
-        `;
-        wadahPembahasan.appendChild(item);
-      });
-
-      // Beralih ke halaman hasil
-      elHalamanKuis.classList.add('sembunyi');
-      elHalamanHasil.classList.remove('sembunyi');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    document.getElementById('tombol-soal-berikutnya').addEventListener('click', () => {
+      suara.bunyiKlik();
+      const berikutnya = (indeksKuis + 1) % BANK_KASUS_BIOLOGI.length;
+      muatSoalKuis(berikutnya);
+    });
+
+    // Inisialisasi awal saat halaman dibuka
+    hitungDanTampilkan();
+    muatSoalKuis(0);
   </script>
 </body>
 </html>
